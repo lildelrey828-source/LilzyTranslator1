@@ -90,10 +90,19 @@ void LilzyUiRender(Config& c, std::string& targetStatus) {
             ImGui::TextDisabled("Only process incoming messages from the selected Player ID.");
             ImGui::Text("Target Player ID"); ImGui::SetNextItemWidth(-1); ImGui::InputText("##targetid", g_targetId, sizeof(g_targetId), ImGuiInputTextFlags_CharsDecimal);
             ImGui::TextDisabled("Target: %s", g_targetName);
-            if (ImGui::Button("Apply Target ID", ImVec2(160,34))) {
-                int id = -1; if (std::sscanf(g_targetId, "%d", &id)==1 && id>=0 && id<=1004) { c.targetPlayerId=id; targetStatus="ID tersimpan di konfigurasi; validasi Player Pool menunggu integrasi hook SA-MP."; }
-                else { c.targetPlayerId=-1; targetStatus="ID tidak valid. Gunakan 0-1004."; }
-            }
+            
+if (ImGui::Button("Apply Target ID", ImVec2(160,34))) {
+    int id = -1;
+
+    if (sscanf_s(g_targetId, "%d", &id) == 1 && id >= 0 && id <= 1004) {
+        c.targetPlayerId = id;
+        targetStatus = "ID tersimpan di konfigurasi; validasi Player Pool menunggu integrasi hook SA-MP.";
+    }
+    else {
+        c.targetPlayerId = -1;
+        targetStatus = "ID tidak valid. Gunakan 0-1004.";
+    }
+}
             ImGui::TextWrapped("%s", targetStatus.c_str());
             Section("Maintenance");
             if (ImGui::Button("Save Settings", ImVec2(-1,40))) { c.apiKey=g_apiKey; SaveConfig(c); }
