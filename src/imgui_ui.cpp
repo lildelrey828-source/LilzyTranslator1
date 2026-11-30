@@ -121,7 +121,7 @@ void LilzyUiRender(Config& c, std::string& targetStatus) {
             Section("Lock Player");
             ImGui::TextWrapped("Kunci berdasarkan Player ID, bukan nama.");
             ImGui::SetNextItemWidth(-1); ImGui::InputText("Player ID",g_targetId,sizeof(g_targetId),ImGuiInputTextFlags_CharsDecimal);
-            if(ImGui::Button("Set Lock Player",ImVec2(-1,38))){int id=-1;if(std::sscanf(g_targetId,"%d",&id)==1&&id>=0&&id<=1004){c.targetPlayerId=id;c.playerFilterEnabled=true;targetStatus="Target ID disimpan. Incoming akan diproses hanya jika sender ID cocok.";SaveConfig(c);}else targetStatus="ID tidak valid.";}
+            if(ImGui::Button("Set Lock Player",ImVec2(-1,38))){int id=-1;if(sscanf_s(g_targetId, "%d", &id)==1&&id>=0&&id<=1004){c.targetPlayerId=id;c.playerFilterEnabled=true;targetStatus="Target ID disimpan. Incoming akan diproses hanya jika sender ID cocok.";SaveConfig(c);}else targetStatus="ID tidak valid.";}
             if(ImGui::Button("Unlock Player",ImVec2(-1,34))){c.targetPlayerId=-1;c.playerFilterEnabled=false;targetStatus="Lock dinonaktifkan.";SaveConfig(c);}
             ImGui::TextWrapped("%s",targetStatus.c_str());
         } else {
