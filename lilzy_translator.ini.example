@@ -1,0 +1,14 @@
+[general]
+enabled=1
+auto_copy=1
+incoming=1
+provider=free
+api_key=
+model=openai/gpt-oss-20b
+preset=casual
+mood=neutral
+
+[player_filter]
+name_1=
+name_2=
+name_3=

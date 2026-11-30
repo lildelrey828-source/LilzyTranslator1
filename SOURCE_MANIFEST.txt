@@ -1,0 +1,17 @@
+Version 5.1 source repair package.
+
+Preserved:
+- reference_lua/*
+- existing translator, config, player filter, SA-MP client, and ImGui UI functionality.
+
+Repaired:
+- src/d3d9_hook.cpp: direct GTA game-device lookup; MinHook EndScene/Reset hooks; no dummy D3D9 device and no hand-written fixed-length trampoline.
+- src/incoming_hook.cpp: x86 calling-convention adapter for RakHook MinHook backend, version/interface preflight checks, better failure diagnostics, and name-cache fallback.
+- src/dllmain.cpp: bounded retries and specific hook status logging.
+
+Dependencies fetched by scripts/setup_dependencies.ps1 / GitHub Actions:
+- Dear ImGui v1.91.9b
+- RakHook (imring)
+- MinHook v1.3.4
+
+No compiled .asi is included because this environment has no Windows x86 MSVC + Windows SDK + DirectX 9 build toolchain. Runtime behavior still requires an in-game test.
