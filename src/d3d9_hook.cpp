@@ -154,16 +154,29 @@ IDirect3DDevice9* GetGameDevice() {
 
 LRESULT CALLBACK WindowProc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp) {
     if (g_imguiReady.load() && LilzyUiIsVisible()) {
+
+        ImGui_ImplWin32_WndProcHandler(hwnd, msg, wp, lp);
+
         if (msg == WM_SETCURSOR) {
             SetCursor(LoadCursor(nullptr, IDC_ARROW));
             return TRUE;
         }
-        ImGui_ImplWin32_WndProcHandler(hwnd, msg, wp, lp);
+
+        // Tahan input mouse agar tidak diteruskan ke GTA
+        if (msg >= WM_MOUSEFIRST && msg <= WM_MOUSELAST) {
+            return 0;
+        }
+
         ImGuiIO& io = ImGui::GetIO();
-        if (io.WantCaptureMouse || io.WantCaptureKeyboard) return 1;
+
+        if (io.WantCaptureKeyboard) {
+            return 0;
+        }
     }
-    return g_oldProc ? CallWindowProc(g_oldProc, hwnd, msg, wp, lp)
-                     : DefWindowProc(hwnd, msg, wp, lp);
+
+    return g_oldProc
+        ? CallWindowProc(g_oldProc, hwnd, msg, wp, lp)
+        : DefWindowProc(hwnd, msg, wp, lp);
 }
 
 HRESULT WINAPI HookReset(IDirect3DDevice9* dev, D3DPRESENT_PARAMETERS* pp) {
