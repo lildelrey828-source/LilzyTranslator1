@@ -108,7 +108,21 @@ void LilzyUiRender(Config& c, std::string& targetStatus) {
         ImGui::SameLine(); ImGui::TextDisabled("Native Translator Version 5.1");
         ImGui::Separator();
         const char* names[] = {"General", "Provider", "Language", "Mood", "Lock Player", "ChatLog"};
-        for (int i=0;i<6;i++) { ImGui::SameLine(i?0:0); if (g_page==i) Accent(); if (ImGui::Button(names[i], ImVec2(0,34))) g_page=i; if(g_page==i)AccentEnd(); if(i<5) ImGui::SameLine(); }
+        for (int i = 0; i < 6; i++) {
+    const bool selected = (g_page == i);
+
+    if (selected)
+        Accent();
+
+    if (ImGui::Button(names[i], ImVec2(0, 34)))
+        g_page = i;
+
+    if (selected)
+        AccentEnd();
+
+    if (i < 5)
+        ImGui::SameLine();
+        }
         ImGui::Spacing();
         if (g_page==0) {
             Section("General Settings");
